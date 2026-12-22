@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Dom · EcoRecife</title>
-<link rel="stylesheet" href="tailwind.css?v=9">
-<link rel="stylesheet" href="ajustes.css?v=9">
+<link rel="stylesheet" href="tailwind.css?v=10">
+<link rel="stylesheet" href="ajustes.css?v=10">
 </head>
 <body class="flex items-center justify-center">
 <div id="stage" class="relative mx-auto overflow-hidden bg-sky-300 shadow-2xl">
@@ -57,7 +57,24 @@
       <div class="step"><b class="text-emerald-300">3</b> Entregue na lixeira</div>
     </div>
     <button id="btnStart" class="btn bg-gradient-to-b from-emerald-400 to-emerald-600 hover:from-emerald-300">JOGAR</button>
+    <button id="btnHow" class="btn-how" type="button">❓ COMO JOGAR</button>
     <p class="text-[9px] text-slate-400 sm:text-xs">← → andar · ESPAÇO pular · Enter começa</p>
+  </div>
+  <!-- Como jogar -->
+  <div id="how" role="dialog" aria-label="Como jogar" hidden>
+  <div class="how-box">
+    <h2>COMO JOGAR</h2>
+    <section><h3>🎯 Objetivo</h3><ul><li>Ajude o Dom a limpar o Recife em <b>5 fases</b>.</li><li>Cada fase tem <b>4 missões</b>, uma para cada tipo de lixo. A missão aparece no alto da tela.</li><li>Pegue <b>só o lixo da missão</b>, encostando nele, e leve até a lixeira no fim do trecho.</li></ul></section>
+    <section><h3>🕹️ Controles</h3><ul><li><b>Celular:</b> ◀ ▶ para andar e <b>PULA</b> para pular. Deite o celular para ver melhor.</li><li><b>Computador:</b> ← → ou A D para andar; Espaço, ↑ ou W para pular; Enter para começar e avançar.</li></ul></section>
+    <section><h3>♻️ Cores do lixo</h3><ul><li><span style="color:#60a5fa">●</span> Azul: papel</li><li><span style="color:#22c55e">●</span> Verde: vidro</li><li><span style="color:#eab308">●</span> Amarelo: metal</li><li><span style="color:#ef4444">●</span> Vermelho: plástico</li></ul></section>
+    <section><h3>⭐ Pontos e vidas</h3><ul><li>Lixo certo: <b>+10</b>. Lixo errado: <b>−10</b>.</li><li>Chegou na lixeira com zero ou menos pontos? Perde um coração.</li><li>Você tem <b>3 corações</b> por fase. Ao perder um, volta ao começo do trecho.</li><li>Sem corações, é fim de jogo, e dá para tentar a fase de novo.</li></ul></section>
+    <section><h3>☀️ Fase 1: Dia na cidade</h3><ul><li>Aprenda a separar o lixo. Cuidado com o ônibus, que tapa a visão.</li></ul></section>
+    <section><h3>🌇 Fase 2: Entardecer</h3><ul><li>Pule os <b>bueiros</b> e os <b>ratos</b>.</li></ul></section>
+    <section><h3>🌧️ Fase 3: Noite de chuva</h3><ul><li>Saia do <b>círculo vermelho</b> antes do raio.</li><li>As poças deixam o Dom lento. Os bueiros e ratos continuam.</li><li>Pule para pegar as estrelas: <b>+20</b> pontos.</li></ul></section>
+    <section><h3>🏖️ Fase 4: Boa Viagem</h3><ul><li>Recolha <b>4 lixos</b> da missão para liberar a lixeira.</li><li>Quando a maré subir, <b>suba no deck</b>. Pule os caranguejos.</li></ul></section>
+    <section><h3>🌿 Fase 5: Mangue</h3><ul><li>Apanhe <b>5 lixos</b> da missão no ar para liberar a lixeira.</li><li>A rajada de vento muda a queda do lixo.</li><li>Fuja dos galhos e pule a <b>capivara</b>.</li></ul></section>
+    <button id="btnBack" type="button">← VOLTAR</button>
+  </div>
   </div>
   <!-- Fim de jogo: arte original (rua com lixo espalhado), a câmera desce devagar pela imagem -->
   <div id="over" class="absolute inset-0 z-30 hidden overflow-hidden bg-sky-200">
@@ -78,13 +95,14 @@
   </div>
 <div id="intro">
   <p>Uma produção</p>
-  <div><img class="i1" src="assets/psh-chip.png" alt=""><img class="i2" src="assets/psh-logo.png" alt="PSH.Evolution, Program Software Hardware"></div>
+  <div><span class="ouro i1" style="--img:url(assets/psh-chip.png)"><img src="assets/psh-chip.png" alt=""></span><span class="ouro i2" style="--img:url(assets/psh-logo.png)"><img src="assets/psh-logo.png" alt="PSH.Evolution, Program Software Hardware"></span></div>
   <strong>PSH.Evolution</strong>
   <small>Toque para começar</small>
 </div>
-<script src="intro.js?v=9"></script>
-<script src="praia.js?v=9"></script>
-<script src="vento.js?v=9"></script>
-<script src="game.js?v=9"></script>
+<script src="intro.js?v=10"></script>
+<script src="praia.js?v=10"></script>
+<script src="vento.js?v=10"></script>
+<script src="como.js?v=10"></script>
+<script src="game.js?v=10"></script>
 </body>
 </html>
