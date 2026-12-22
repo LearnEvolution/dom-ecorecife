@@ -29,7 +29,7 @@ Ajude o **Dom** a limpar o Recife: veja a missão, recolha só o lixo pedido e e
 | 2️⃣ | 🌇 Entardecer | Pule bueiros e ratos |
 | 3️⃣ | 🌧️ Noite de chuva | Lanterna, raios, poças e estrelas |
 | 4️⃣ | 🏖️ Maré em Boa Viagem | Fuja da onda e dos caranguejos |
-| 5️⃣ | 🍂 Ventania no parque | Apanhe o lixo no ar e desvie dos galhos |
+| 5️⃣ | 🌿 Ventania no mangue | Apanhe o lixo no ar, fuja dos galhos e pule a capivara |
 
 <div align="center">
 <img src="docs/fase1.jpg" width="49%" alt="Fase 1"> <img src="docs/fase2.jpg" width="49%" alt="Fase 2">

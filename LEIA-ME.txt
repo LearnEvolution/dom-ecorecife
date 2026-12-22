@@ -2,7 +2,7 @@ DOM - EcoRecife (versão web do jogo Unity de 2015)
 
 [ONDE EXECUTAR: Termux (celular)]
 1) pkg update && pkg install nodejs unzip -y
-2) cd ~/storage/downloads && unzip -o dom-web-v8.zip && cd dom-web
+2) cd ~/storage/downloads && unzip -o dom-web-v10.zip && cd dom-web
 3) node server.js
 4) Abra no navegador: http://localhost:3000
    Outro aparelho na mesma Wi-Fi: use o endereço "Na rede" mostrado no terminal.

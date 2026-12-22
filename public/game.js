@@ -11,7 +11,7 @@ const LEVELS = [
   { missions:['plastico','vidro','papel','metal'], world:9000, bus:[], hazards:false, beach:true, theme:'day', music:'music',
     intro:{ sub:'VERÃO EM BOA VIAGEM', steps:['Recolha <b class="text-amber-300">4 lixos</b> antes que a onda leve','Maré subindo: <b class="text-sky-300">pule no deck</b>','Pule os <b class="text-red-400">caranguejos</b>'] } },
   { missions:['metal','papel','plastico','vidro'], world:9500, bus:[], hazards:false, wind:true, theme:'day', music:'music2',
-    intro:{ sub:'OUTONO NO PARQUE', steps:['Apanhe <b class="text-amber-300">5 lixos</b> no ar: ande e pule','Aviso de <b class="text-sky-300">rajada</b>: a queda muda de lado','Fuja dos <b class="text-red-400">galhos</b> que caem'] } }
+    intro:{ sub:'VENTANIA NO MANGUE DO RECIFE', steps:['Apanhe <b class="text-amber-300">5 lixos</b> no ar: ande e pule','Aviso de <b class="text-sky-300">rajada</b>: a queda muda de lado','Fuja dos <b class="text-red-400">galhos</b> e pule a <b class="text-amber-300">capivara</b>'] } }
 ];
 const extra = () => LEVELS[lvl].beach ? PRAIA : LEVELS[lvl].wind ? VENTO : null;   // lógica própria das fases 4 e 5
 let MISSIONS = LEVELS[0].missions;
