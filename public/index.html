@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Dom · EcoRecife</title>
+<link rel="stylesheet" href="tailwind.css?v=8">
+<link rel="stylesheet" href="ajustes.css?v=8">
+</head>
+<body class="flex items-center justify-center">
+<div id="stage" class="relative mx-auto overflow-hidden bg-sky-300 shadow-2xl">
+  <canvas id="c" width="960" height="540" class="block h-full w-full"></canvas>
+  <canvas id="fx" width="960" height="540" class="pointer-events-none absolute inset-0 z-20 h-full w-full"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="invisible pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-2 p-1.5 sm:p-3">
+    <div class="glass rounded-lg px-2 py-1 font-arcade leading-tight sm:px-3">
+      <div class="text-[9px] tracking-widest text-slate-300 sm:text-xs">PONTOS</div>
+      <div class="text-base text-yellow-300 sm:text-2xl"><span id="score">0</span> <span class="text-[9px] text-slate-300 sm:text-xs">total <span id="total">0</span></span></div>
+    </div>
+<div id="mid">
+    <div id="mission" class="glass rounded-lg border-l-4 px-3 py-1 text-center font-arcade leading-tight" style="border-color:#3b82f6">
+      <div class="text-[9px] tracking-widest text-slate-300 sm:text-xs">FASE <span id="lvlN">1</span> · MISSÃO <span id="stageN">1/4</span></div>
+      <div id="typeName" class="text-sm sm:text-2xl">SÓ PAPEL</div>
+      <div id="dist" class="text-[9px] text-slate-300 sm:text-xs"></div>
+    </div>
+<div id="toast" class="glass hidden font-arcade"></div>
+<div id="fact" class="glass hidden"><b class="text-amber-300">Você sabia?</b> <span id="factTxt"></span></div>
+</div>
+    <div id="lives" class="glass rounded-lg px-2 py-1 text-base tracking-widest sm:px-3 sm:text-2xl"></div>
+  </div>
+  <div id="barwrap" class="invisible absolute inset-x-0 bottom-0 z-10 h-2 bg-black/50"><div id="bar" class="h-full w-0 bg-gradient-to-r from-emerald-400 to-lime-300"></div><div id="marks"></div></div>
+
+
+  <!-- Vitória: só a arte original, com as informações dentro dela -->
+  <div id="win" class="absolute inset-0 z-10 hidden"><img src="assets/win.jpg" class="h-full w-full object-cover" alt="Dom em uma rua limpa"></div>
+  <div id="winUI" class="pointer-events-none absolute inset-0 z-30 hidden">
+    <div class="absolute inset-x-0 top-2 flex flex-col items-center gap-1 sm:top-4 sm:gap-2">
+      <h2 class="font-arcade text-4xl tracking-widest text-transparent sm:text-6xl bg-gradient-to-b from-yellow-100 to-amber-400 bg-clip-text drop-shadow-[0_4px_0_rgba(0,0,0,.6)]">VOCÊ VENCEU!</h2>
+      <div class="glass flex gap-3 rounded-xl px-3 py-1 font-arcade text-sm sm:text-xl"><span class="text-yellow-300"><span id="winTotal">0</span> pts</span><span id="winLives" class="text-red-400"></span></div>
+    </div>
+    <button class="again btn pointer-events-auto absolute bottom-3 left-3 bg-gradient-to-b from-amber-400 to-orange-600 !px-5 sm:bottom-5 sm:left-6">JOGAR DE NOVO</button>
+  </div>
+</div>
+  <!-- Controles de toque -->
+  <div class="touch-only absolute bottom-4 left-3 z-10 gap-3"><button data-k="left" class="ctl">◀</button><button data-k="right" class="ctl">▶</button></div>
+  <div class="touch-only absolute bottom-4 right-3 z-10"><button data-k="jump" class="ctl bg-emerald-400/30 font-arcade text-xs">PULA</button></div>
+
+  <!-- Título -->
+  <div id="title" class="ov bg-gradient-to-b from-sky-900/80 via-slate-950/85 to-slate-950/95">
+    <img src="assets/banner.png" class="w-1/2 max-w-md rounded-xl opacity-90 ring-1 ring-white/20" alt="Recife">
+    <h1 class="font-arcade text-6xl font-black tracking-[.2em] text-transparent sm:text-8xl bg-gradient-to-b from-yellow-200 to-orange-500 bg-clip-text drop-shadow-[0_4px_0_rgba(0,0,0,.55)]">DOM</h1>
+    <p class="font-arcade text-[10px] tracking-[.35em] text-emerald-300 sm:text-base">ECORECIFE · RECICLE E SALVE A CIDADE</p>
+    <div class="flex gap-2 sm:gap-3">
+      <div class="step"><b class="text-sky-300">1</b> Veja a missão</div>
+      <div class="step"><b class="text-yellow-300">2</b> Pegue só aquele lixo</div>
+      <div class="step"><b class="text-emerald-300">3</b> Entregue na lixeira</div>
+    </div>
+    <button id="btnStart" class="btn bg-gradient-to-b from-emerald-400 to-emerald-600 hover:from-emerald-300">JOGAR</button>
+    <p class="text-[9px] text-slate-400 sm:text-xs">← → andar · ESPAÇO pular · Enter começa</p>
+  </div>
+  <!-- Fim de jogo: arte original (rua com lixo espalhado), a câmera desce devagar pela imagem -->
+  <div id="over" class="absolute inset-0 z-30 hidden overflow-hidden bg-sky-200">
+    <img src="assets/gameover.jpg"  alt="Fim de jogo">
+    <div class="absolute inset-x-0 bottom-3 flex flex-col items-center gap-2 sm:bottom-6">
+      <p class="glass rounded-xl px-3 py-1 text-[10px] text-amber-100 sm:text-base">O Recife ficou sujo... mas dá pra tentar de novo!</p>
+      <button class="again btn bg-gradient-to-b from-red-500 to-red-700">TENTAR DE NOVO</button>
+    </div>
+  </div>
+  <!-- Fase concluída -->
+  <div id="lvl" class="ov hidden bg-gradient-to-b from-indigo-950/90 via-purple-900/85 to-orange-900/85">
+    <p id="lvlDone" class="font-arcade text-xs tracking-[.4em] text-amber-200 sm:text-base">FASE 1 CONCLUÍDA!</p>
+    <h2 class="font-arcade text-5xl tracking-widest text-transparent sm:text-7xl bg-gradient-to-b from-yellow-200 to-orange-500 bg-clip-text drop-shadow-[0_4px_0_rgba(0,0,0,.55)]" id="lvlTitle">FASE 2</h2>
+    <p id="lvlSub" class="font-arcade text-sm tracking-widest text-purple-200 sm:text-xl">ENTARDECER NO RECIFE</p>
+    <div id="lvlSteps" class="flex flex-wrap justify-center gap-2 px-2 sm:gap-3"></div>
+    <p class="glass rounded-xl px-3 py-1 font-arcade text-sm text-yellow-300 sm:text-xl"><span id="lvlTotal">0</span> pontos</p>
+    <button id="btnNext" class="btn bg-gradient-to-b from-orange-400 to-rose-600">COMEÇAR FASE 2</button>
+  </div>
+<div id="intro">
+  <p>Uma produção</p>
+  <div><img class="i1" src="assets/psh-chip.png" alt=""><img class="i2" src="assets/psh-logo.png" alt="PSH.Evolution, Program Software Hardware"></div>
+  <strong>PSH.Evolution</strong>
+  <small>Toque para começar</small>
+</div>
+<script src="intro.js?v=8"></script>
+<script src="praia.js?v=8"></script>
+<script src="vento.js?v=8"></script>
+<script src="game.js?v=8"></script>
+</body>
+</html>

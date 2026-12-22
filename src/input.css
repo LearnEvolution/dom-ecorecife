@@ -1,0 +1,16 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@font-face { font-family: Arcade; src: url(assets/Arcade.ttf); font-display: swap; }
+@layer base { html, body { margin: 0; height: 100%; overflow: hidden; background: #020617; color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; } }
+@layer components {
+  .glass { @apply bg-slate-950/45 backdrop-blur-sm ring-1 ring-white/15 shadow-lg; }
+  .ov { @apply absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 sm:gap-4 text-center p-3; }
+  .btn { @apply rounded-full px-8 py-2 sm:py-3 font-arcade text-xl sm:text-3xl tracking-widest text-white shadow-xl ring-2 ring-white/30 transition active:scale-95; }
+  .ctl { @apply flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-white/20 text-lg text-white ring-1 ring-white/40 backdrop-blur-sm active:bg-white/50; }
+  .step { @apply glass rounded-xl px-3 py-2 text-[10px] sm:text-sm text-slate-100; }
+}
+.dirty { filter: sepia(.9) saturate(.65) brightness(.5) contrast(1.15); }
+#stage { width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16/9; }
+.touch-only { display: none; } @media (pointer: coarse) { .touch-only { display: flex; } }
+
+@keyframes pan { from { transform: translateY(0); } to { transform: translateY(-48.6%); } }
+.pan { animation: pan 7s ease-in-out .8s forwards; }

@@ -1,0 +1,17 @@
+DOM - EcoRecife (versão web do jogo Unity de 2015)
+
+[ONDE EXECUTAR: Termux (celular)]
+1) pkg update && pkg install nodejs unzip -y
+2) cd ~/storage/downloads && unzip -o dom-web-v8.zip && cd dom-web
+3) node server.js
+4) Abra no navegador: http://localhost:3000
+   Outro aparelho na mesma Wi-Fi: use o endereço "Na rede" mostrado no terminal.
+
+[ONDE EXECUTAR: OpenWrt (box)] - opcional
+   Copie a pasta dom-web para o pendrive e rode: node server.js
+
+O visual (Tailwind) já vem pronto em public/tailwind.css e funciona sem internet.
+Para mexer no estilo no PC: npm install && npm run build:css
+
+Testar só a fase 4: http://localhost:3000/?fase=4
+Testar só a fase 5: http://localhost:3000/?fase=5
