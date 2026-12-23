@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Dom · EcoRecife</title>
-<link rel="stylesheet" href="tailwind.css?v=10">
-<link rel="stylesheet" href="ajustes.css?v=10">
+<link rel="stylesheet" href="tailwind.css?v=15">
+<link rel="stylesheet" href="ajustes.css?v=15">
 </head>
 <body class="flex items-center justify-center">
 <div id="stage" class="relative mx-auto overflow-hidden bg-sky-300 shadow-2xl">
@@ -34,7 +34,7 @@
 
   <!-- Vitória: só a arte original, com as informações dentro dela -->
   <div id="win" class="absolute inset-0 z-10 hidden"><img src="assets/win.jpg" class="h-full w-full object-cover" alt="Dom em uma rua limpa"></div>
-  <div id="winUI" class="pointer-events-none absolute inset-0 z-30 hidden">
+  <div id="winUI" class="vitoria pointer-events-none absolute inset-0 z-30 hidden">
     <div class="absolute inset-x-0 top-2 flex flex-col items-center gap-1 sm:top-4 sm:gap-2">
       <h2 class="font-arcade text-4xl tracking-widest text-transparent sm:text-6xl bg-gradient-to-b from-yellow-100 to-amber-400 bg-clip-text drop-shadow-[0_4px_0_rgba(0,0,0,.6)]">VOCÊ VENCEU!</h2>
       <div class="glass flex gap-3 rounded-xl px-3 py-1 font-arcade text-sm sm:text-xl"><span class="text-yellow-300"><span id="winTotal">0</span> pts</span><span id="winLives" class="text-red-400"></span></div>
@@ -44,7 +44,7 @@
 </div>
   <!-- Controles de toque -->
   <div class="touch-only absolute bottom-4 left-3 z-10 gap-3"><button data-k="left" class="ctl">◀</button><button data-k="right" class="ctl">▶</button></div>
-  <div class="touch-only absolute bottom-4 right-3 z-10"><button data-k="jump" class="ctl bg-emerald-400/30 font-arcade text-xs">PULA</button></div>
+  <div class="touch-only absolute bottom-4 right-3 z-10"><button id="btnDown" data-k="down" class="ctl" hidden>▼</button><button data-k="jump" class="ctl bg-emerald-400/30 font-arcade text-xs">PULA</button></div>
 
   <!-- Título -->
   <div id="title" class="ov bg-gradient-to-b from-sky-900/80 via-slate-950/85 to-slate-950/95">
@@ -64,7 +64,7 @@
   <div id="how" role="dialog" aria-label="Como jogar" hidden>
   <div class="how-box">
     <h2>COMO JOGAR</h2>
-    <section><h3>🎯 Objetivo</h3><ul><li>Ajude o Dom a limpar o Recife em <b>5 fases</b>.</li><li>Cada fase tem <b>4 missões</b>, uma para cada tipo de lixo. A missão aparece no alto da tela.</li><li>Pegue <b>só o lixo da missão</b>, encostando nele, e leve até a lixeira no fim do trecho.</li></ul></section>
+    <section><h3>🎯 Objetivo</h3><ul><li>Ajude o Dom a limpar o Recife em <b>9 fases</b>.</li><li>Cada fase tem <b>4 missões</b>, uma para cada tipo de lixo. A missão aparece no alto da tela.</li><li>Pegue <b>só o lixo da missão</b>, encostando nele, e leve até a lixeira no fim do trecho.</li></ul></section>
     <section><h3>🕹️ Controles</h3><ul><li><b>Celular:</b> ◀ ▶ para andar e <b>PULA</b> para pular. Deite o celular para ver melhor.</li><li><b>Computador:</b> ← → ou A D para andar; Espaço, ↑ ou W para pular; Enter para começar e avançar.</li></ul></section>
     <section><h3>♻️ Cores do lixo</h3><ul><li><span style="color:#60a5fa">●</span> Azul: papel</li><li><span style="color:#22c55e">●</span> Verde: vidro</li><li><span style="color:#eab308">●</span> Amarelo: metal</li><li><span style="color:#ef4444">●</span> Vermelho: plástico</li></ul></section>
     <section><h3>⭐ Pontos e vidas</h3><ul><li>Lixo certo: <b>+10</b>. Lixo errado: <b>−10</b>.</li><li>Chegou na lixeira com zero ou menos pontos? Perde um coração.</li><li>Você tem <b>3 corações</b> por fase. Ao perder um, volta ao começo do trecho.</li><li>Sem corações, é fim de jogo, e dá para tentar a fase de novo.</li></ul></section>
@@ -73,6 +73,10 @@
     <section><h3>🌧️ Fase 3: Noite de chuva</h3><ul><li>Saia do <b>círculo vermelho</b> antes do raio.</li><li>As poças deixam o Dom lento. Os bueiros e ratos continuam.</li><li>Pule para pegar as estrelas: <b>+20</b> pontos.</li></ul></section>
     <section><h3>🏖️ Fase 4: Boa Viagem</h3><ul><li>Recolha <b>4 lixos</b> da missão para liberar a lixeira.</li><li>Quando a maré subir, <b>suba no deck</b>. Pule os caranguejos.</li></ul></section>
     <section><h3>🌿 Fase 5: Mangue</h3><ul><li>Apanhe <b>5 lixos</b> da missão no ar para liberar a lixeira.</li><li>A rajada de vento muda a queda do lixo.</li><li>Fuja dos galhos e pule a <b>capivara</b>.</li></ul></section>
+    <section><h3>🎭 Fase 6: Carnaval</h3><ul><li>Recolha o lixo da missão no Recife Antigo.</li><li>Pule a saia dos <b>bonecos gigantes</b>.</li><li>A <b>sombrinha de frevo</b> dá pulo mais alto por 8 segundos.</li></ul></section>
+    <section><h3>🛶 Fase 7: Capibaribe</h3><ul><li>No barco, ▶ acelera e ◀ dá ré. Quando o Dom pula, o barco segue sozinho com o rio.</li><li>Nas plataformas, abaixe com <b>▼</b> (ou ↓ / S) para passar por baixo, ou pule em cima.</li><li>A lixeira fica <b>em cima</b> da plataforma. Depois desça com <b>▼</b> ou pule de volta antes que o barco vá embora.</li><li>Os tocos só acertam quem está no barco. Na plataforma, pule o urubu ou desça.</li></ul></section>
+    <section><h3>🍊 Fase 8: Feira de São José</h3><ul><li>Caia em cima da <b>lona</b> da barraca para quicar bem alto.</li><li>O lixo cai das barracas: pegue no ar ou no chão.</li><li>Pule os <b>carrinhos</b>. Alguns vêm por trás.</li></ul></section>
+    <section><h3>👹 Fase 9: Monstro do Lixo</h3><ul><li>Junte <b>3 lixos</b> da missão e volte até a lixeira.</li><li>Cada entrega arranca um pedaço do monstro. São 4.</li><li>Pule as bolas de entulho e saia do círculo vermelho.</li></ul></section>
     <button id="btnBack" type="button">← VOLTAR</button>
   </div>
   </div>
@@ -99,10 +103,14 @@
   <strong>PSH.Evolution</strong>
   <small>Toque para começar</small>
 </div>
-<script src="intro.js?v=10"></script>
-<script src="praia.js?v=10"></script>
-<script src="vento.js?v=10"></script>
-<script src="como.js?v=10"></script>
-<script src="game.js?v=10"></script>
+<script src="intro.js?v=15"></script>
+<script src="praia.js?v=15"></script>
+<script src="vento.js?v=15"></script>
+<script src="como.js?v=15"></script>
+<script src="carnaval.js?v=15"></script>
+<script src="barco.js?v=15"></script>
+<script src="feira.js?v=15"></script>
+<script src="monstro.js?v=15"></script>
+<script src="game.js?v=15"></script>
 </body>
 </html>

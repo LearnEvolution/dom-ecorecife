@@ -69,3 +69,13 @@ body:has(#hud.invisible) .touch-only,body:has(#over:not(.hidden),#lvl:not(.hidde
 .how-box h3{margin:0 0 6px;font-size:15px;color:#6ee7b7}
 .how-box ul{margin:0;padding-left:16px;list-style:disc;font-size:14px;line-height:1.45}
 #btnBack{border:0;border-radius:999px;background:#059669;color:#fff;font-size:22px;padding:10px 32px;cursor:pointer}
+
+#btnDown[hidden]{display:none}
+/* Vitória: letras e botão acompanham o tamanho do jogo, sem tomar a tela */
+#winUI.vitoria>div{top:2cqw;gap:.6cqw}
+#winUI.vitoria h2{font-size:clamp(18px,4.5cqw,42px);line-height:1.1;letter-spacing:2px}
+#winUI.vitoria .glass{font-size:clamp(10px,1.8cqw,18px);padding:2px 10px}
+#winUI.vitoria .again{font-size:clamp(10px,1.8cqw,18px);padding:.4em 1em!important;bottom:2cqw;left:2cqw}
+/* Placa da missão menor em telas pequenas, para não tapar o jogo */
+#hud #typeName{white-space:nowrap;font-size:clamp(11px,2.8cqw,24px)}
+#hud #mission>div:first-child,#hud #dist{font-size:clamp(7px,1.4cqw,12px);white-space:nowrap}

@@ -11,9 +11,17 @@ const LEVELS = [
   { missions:['plastico','vidro','papel','metal'], world:9000, bus:[], hazards:false, beach:true, theme:'day', music:'music',
     intro:{ sub:'VERÃO EM BOA VIAGEM', steps:['Recolha <b class="text-amber-300">4 lixos</b> antes que a onda leve','Maré subindo: <b class="text-sky-300">pule no deck</b>','Pule os <b class="text-red-400">caranguejos</b>'] } },
   { missions:['metal','papel','plastico','vidro'], world:9500, bus:[], hazards:false, wind:true, theme:'day', music:'music2',
-    intro:{ sub:'VENTANIA NO MANGUE DO RECIFE', steps:['Apanhe <b class="text-amber-300">5 lixos</b> no ar: ande e pule','Aviso de <b class="text-sky-300">rajada</b>: a queda muda de lado','Fuja dos <b class="text-red-400">galhos</b> e pule a <b class="text-amber-300">capivara</b>'] } }
+    intro:{ sub:'VENTANIA NO MANGUE DO RECIFE', steps:['Apanhe <b class="text-amber-300">5 lixos</b> no ar: ande e pule','Aviso de <b class="text-sky-300">rajada</b>: a queda muda de lado','Fuja dos <b class="text-red-400">galhos</b> e pule a <b class="text-amber-300">capivara</b>'] } },
+  { missions:['plastico','metal','vidro','papel'], world:11000, bus:[], hazards:false, carnival:true, theme:'day', music:'music',
+    intro:{ sub:'CARNAVAL NO RECIFE ANTIGO', steps:['Recolha o <b class="text-amber-300">lixo da folia</b>','Pule a saia dos <b class="text-red-400">bonecos gigantes</b>','Pegue a <b class="text-sky-300">sombrinha de frevo</b> e pule mais alto'] } },
+  { missions:['vidro','plastico','papel','metal'], world:11000, bus:[], hazards:false, boat:true, theme:'day', music:'music2',
+    intro:{ sub:'DE BARCO NO CAPIBARIBE', steps:['Pesque o <b class="text-amber-300">lixo do rio</b> de barco','A <b class="text-amber-300">lixeira</b> fica em cima da plataforma','Cuidado com <b class="text-red-400">tocos</b> e <b class="text-sky-300">urubus</b>'] } },
+  { missions:['papel','metal','plastico','vidro'], world:11000, bus:[], hazards:false, feira:true, theme:'day', music:'music3',
+    intro:{ sub:'FEIRA DE SÃO JOSÉ', steps:['Pule na <b class="text-amber-300">lona</b> e quique alto','Pegue o lixo que <b class="text-sky-300">cai das barracas</b>','Pule os <b class="text-red-400">carrinhos</b>'] } },
+  { missions:['papel','plastico','vidro','metal'], world:960, bus:[], hazards:false, boss:true, theme:'day', music:'music2',
+    intro:{ sub:'O MONSTRO DO LIXO', steps:['Junte <b class="text-amber-300">3 lixos</b> da missão','Leve até a lixeira e <b class="text-sky-300">arranque um pedaço</b>','Pule o <b class="text-red-400">entulho</b> e fuja dos sacos'] } }
 ];
-const extra = () => LEVELS[lvl].beach ? PRAIA : LEVELS[lvl].wind ? VENTO : null;   // lógica própria das fases 4 e 5
+const extra = () => LEVELS[lvl].beach ? PRAIA : LEVELS[lvl].wind ? VENTO : LEVELS[lvl].carnival ? CARNAVAL : LEVELS[lvl].boat ? BARCO : LEVELS[lvl].feira ? FEIRA : LEVELS[lvl].boss ? MONSTRO : null;   // lógica própria das fases 4 e 5
 let MISSIONS = LEVELS[0].missions;
 const NOME = { papel:'PAPEL', vidro:'VIDRO', metal:'METAL', plastico:'PLÁSTICO' };
 const COR = { vidro:'#22c55e', plastico:'#ef4444', metal:'#eab308', papel:'#3b82f6' };
@@ -72,8 +80,8 @@ function unlock() { if (ac.state !== 'running') ac.resume().then(() => { if (rea
 ['pointerdown','keydown','touchstart'].forEach(ev => addEventListener(ev, unlock, { passive:true }));
 
 // ---------- entrada ----------
-const keys = { left:false, right:false, jump:false }, hit = {};
-const map = { ArrowLeft:'left', a:'left', A:'left', ArrowRight:'right', d:'right', D:'right', ' ':'jump', ArrowUp:'jump', w:'jump', W:'jump' };
+const keys = { left:false, right:false, jump:false, down:false }, hit = {};
+const map = { ArrowDown:'down', s:'down', S:'down', ArrowLeft:'left', a:'left', A:'left', ArrowRight:'right', d:'right', D:'right', ' ':'jump', ArrowUp:'jump', w:'jump', W:'jump' };
 addEventListener('keydown', e => { const k = map[e.key]; if (k) { if (!keys[k]) hit[k] = true; keys[k] = true; e.preventDefault(); }
   if (e.key === 'Enter') { if (scene === 'levelup') nextLevel(); else if (scene === 'title' || scene === 'over' || scene === 'win') start(); } });
 addEventListener('keyup', e => { const k = map[e.key]; if (k) keys[k] = false; });
@@ -94,7 +102,9 @@ function reset(lv = 0, keep = false) {
   lvl = lv; const L = LEVELS[lv]; MISSIONS = L.missions; WORLD = L.world; BUS_AT = L.bus;
   p = { x:120, y:GROUND, vy:0, face:1, ground:true, walk:false, fall:0 };
   trash = []; wp = []; rats = []; ratT = rnd(3,5); lives = 3; pts = 0; if (!keep) total = 0; stage = 0; stageStart = 120; spawnT = 1; camX = 0; bubbleT = 4;
-  binX = MISSIONS.map((_, i) => Math.round(WORLD * (i + 1) / MISSIONS.length)); delivered = MISSIONS.map(() => false); popT = MISSIONS.map(() => 0);
+  binX = MISSIONS.map((_, i) => Math.round(WORLD * (i + 1) / MISSIONS.length)); if (L.boss) binX = MISSIONS.map(() => 110);   // uma lixeira só, à esquerda
+  delivered = MISSIONS.map(() => false); popT = MISSIONS.map(() => 0);
+  $('btnDown').hidden = !L.boat;
   holes = []; if (L.hazards) binX.forEach((bx, s) => { let x = (s ? binX[s-1] : 120) + 520; while (x < bx - 450) { holes.push({ x:Math.round(x), w:Math.round(rnd(100,125)) }); x += L.storm ? rnd(450, 700) : rnd(520, 820); } });
   puddles = []; starsL = []; strikes = []; flash = 0; flashT = rnd(3,6); strikeT = rnd(5,8); factT = 0; hintStrike = false;
   if (L.storm) binX.forEach((bx, s) => { let x = (s ? binX[s-1] : 120) + 380; while (x < bx - 450) { const w = Math.round(rnd(150,230)); if (!holes.some(h => Math.abs(h.x - x) < (h.w + w)/2 + 80)) puddles.push({ x:Math.round(x), w }); x += rnd(380, 640); } });
@@ -108,7 +118,7 @@ function reset(lv = 0, keep = false) {
 function go(lv) { scene = 'play'; $('hud').classList.remove('invisible'); $('barwrap').classList.remove('invisible'); SCREENS.forEach(i => $(i).classList.add('hidden')); unlock(); startMusic(.3, LEVELS[lv].music); if (LEVELS[lv].rain) startRain(); $('fact').classList.add('hidden'); factT = 0; }
 function start() {
   if (!ready) return;
-  const lv = scene === 'over' ? lvl : ({ 4:3, 5:4 })[new URLSearchParams(location.search).get('fase')] || 0;               // perdeu na fase 2? tenta a fase 2 de novo
+  const lv = scene === 'over' ? lvl : ({ 1:0, 2:1, 3:2, 4:3, 5:4, 6:5, 7:6, 8:7, 9:8 })[new URLSearchParams(location.search).get('fase')] || 0;               // perdeu na fase 2? tenta a fase 2 de novo
   fxStop(); reset(lv, false); if (lv === 0) lvlStartTotal = 0; else total = lvlStartTotal; hud(); go(lv);
 }
 function nextLevel() { if (scene !== 'levelup') return; fxStop(); lvlStartTotal = total; const nx = lvl + 1; reset(nx, true); go(nx); }
@@ -133,7 +143,8 @@ function hud() {
   $('stageN').textContent = (stage + 1) + '/' + MISSIONS.length; $('lvlN').textContent = lvl + 1;
   $('dist').textContent = 'lixeira a ' + Math.max(0, Math.round((binX[stage] - p.x) / PX_M)) + ' m';
   $('bar').style.width = Math.min(100, p.x / WORLD * 100) + '%';
-  if (extra()) $('dist').textContent = `coleta ${Math.min(p.col || 0, extra().META)}/${extra().META} · ` + $('dist').textContent;
+  if (LEVELS[lvl].boss) $('dist').textContent = `coleta ${Math.min(p.col || 0, 3)}/3`;
+  else if (extra() && extra().META) $('dist').textContent = `coleta ${Math.min(p.col || 0, extra().META)}/${extra().META} · ` + $('dist').textContent;
   delivered.forEach((d, i) => { const e = $('mk' + i); if (e) e.style.opacity = d ? .35 : 1; });
 }
 function burst(x, y, col, n = 30) { for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), s = rnd(80, 320); wp.push({ x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s - 140, life:rnd(.6,1.1), max:1.1, col, r:rnd(2,4.5) }); } }
@@ -179,23 +190,27 @@ function update(dt) {
   const mv = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
   if (mv) p.face = mv;
   p.walk = mv !== 0;
-  if (hit.jump && p.ground) { p.vy = -820; p.ground = false; }
+  const pular = hit.jump, barco = !!LEVELS[lvl].boat;   // na fase do barco, o movimento fica em barco.js
   hit.jump = hit.left = hit.right = false;
+  if (!barco) {
+  if (pular && p.ground) { p.vy = p.frevo > 0 ? -1020 : -820; p.ground = false; }
   const wet = p.ground && puddles.some(q => Math.abs(p.x - q.x) < q.w/2);
   if (wet && mv && (splashT -= dt) <= 0) { splashT = .07; burst(p.x, GROUND - 2, '#bfe0ff', 4); }
   p.x = Math.max(60, Math.min(WORLD, p.x + mv * SPEED * (wet ? .5 : 1) * dt));
   p.vy += 2200 * dt; p.y += p.vy * dt;
   if (p.y >= GROUND) { p.y = GROUND; p.vy = 0; p.ground = true; }
+  }
   camX = Math.max(0, Math.min(WORLD - W + 200, p.x - 320));
+  if (LEVELS[lvl].boss) camX = 0;                       // arena parada
   if (p.ground) for (const h of holes) if (Math.abs(p.x - h.x) < h.w/2 - 12) { p.fall = .5; play('LixoErrado'); return; }   // caiu no bueiro
 
-  if (extra() && extra().antes({ pontua:(tp, x, y) => { const ok = tp === miss(); pts += ok ? 10 : -10; if (ok) p.col = (p.col || 0) + 1; play(ok ? 'LixoOK' : 'LixoErrado'); burst(x, y, COR[tp], 10); }, p, dt, camX, stage, lives, trash, binX, bin:binX[stage], inicio:stageStart, missao:miss(), tipos:TIPOS, toast, play, penalty,
+  if (extra() && extra().antes({ pontua:(tp, x, y) => { const ok = tp === miss(); pts += ok ? 10 : -10; if (ok) p.col = (p.col || 0) + 1; play(ok ? 'LixoOK' : 'LixoErrado'); burst(x, y, COR[tp], 10); }, p, dt, camX, baixo:keys.down, mv, pular, stage, lives, trash, binX, bin:binX[stage], inicio:stageStart, missao:miss(), tipos:TIPOS, toast, play, penalty,
     lixo:tp => img[`l_${tp}${Math.floor(Math.random() * manifest[tp].length)}`] })) return;
 
   spawnT -= dt;
-  if (spawnT <= 0 && !extra()) { spawnT = .9;
+  if (spawnT <= 0 && (!extra() || extra().chao)) { spawnT = .9;
     const sx = p.x + 640, last = trash.length ? trash[trash.length-1].x : -9999;
-    if (p.walk && p.face > 0 && sx < binX[stage] - 150 && sx - last > 260 && trash.length < 14 && !holes.some(h => Math.abs(h.x - sx) < h.w/2 + 90)) {
+    if ((barco || p.walk && p.face > 0) && sx < binX[stage] - 150 && sx - last > 260 && trash.length < 14 && !holes.some(h => Math.abs(h.x - sx) < h.w/2 + 90)) {
       const tp = Math.random() < .45 ? miss() : MISSIONS[Math.floor(Math.random()*MISSIONS.length)], k = Math.floor(Math.random()*manifest[tp].length);
       trash.push({ type:tp, im:img[`l_${tp}${k}`], x:sx }); } }
 
@@ -210,7 +225,7 @@ function update(dt) {
   }
   trash = trash.filter(x => !x.hit && x.x > camX - 300);
 
-  if (p.x >= binX[stage] - 10) {
+  if ((p.x >= binX[stage] - 10 || LEVELS[lvl].boss) && (!barco && !LEVELS[lvl].boss || p.naLixeira)) {
     if (pts <= 0) { if (penalty('Pontos negativos! Volta pro começo do trecho')) return;
     } else {
       delivered[stage] = true; popT[stage] = .5; total += pts; pts = 0; stageStart = binX[stage]; play('explosion_Lixo');
@@ -357,7 +372,7 @@ function draw() {
   if (extra()) extra().fundo(g, camX, t); else tile(img['street' + sfx], 1, H - img.street.height);
   holes.forEach(drawHole); puddles.forEach(drawPuddle);
 
-  MISSIONS.forEach((_, i) => drawBin(i));
+  MISSIONS.forEach((_, i) => { g.save(); if (LEVELS[lvl].boat) g.translate(0, -BARCO.ALTURA); if (!LEVELS[lvl].boss || i === stage) drawBin(i); g.restore(); });
   for (const tr of trash) {                         // lixo pulsa e brilha na cor do tipo para chamar atenção
     const s = tsize(tr.im), ph = t * 5 + tr.x * .013, pul = 1 + .08 * Math.sin(ph), w = s.w * pul, h = s.h * pul, x = tr.x - camX;
     shadow(x, s.w * 1.1, .3);
@@ -370,13 +385,13 @@ function draw() {
   else if (p.walk && scene === 'play') fr = img['w' + (1 + Math.floor(t * 12) % 9)];
   else fr = img.idle;
   const fall = p.fall > 0 ? 1 - p.fall / .5 : 0, air = Math.max(0, GROUND - p.y);
-  if (!fall) shadow(p.x - camX, 78 * (1 - Math.min(.5, air / 330)), .36 * (1 - Math.min(.6, air / 300)));
+  if (!fall && !LEVELS[lvl].boat) shadow(p.x - camX, 78 * (1 - Math.min(.5, air / 330)), .36 * (1 - Math.min(.6, air / 300)));
   if (fall) { g.save(); g.beginPath(); g.rect(0, 0, W, GROUND + 6); g.clip(); }
-  g.save(); g.translate(p.x - camX, p.y + 4 + fall * 150); g.scale(p.face, 1); g.drawImage(fr, -fr.width/2, -fr.height); g.restore();
+  g.save(); g.translate(p.x - camX, p.y + 4 + fall * 150); g.scale(p.face, p.crouch && LEVELS[lvl].boat ? .55 : 1); g.drawImage(fr, -fr.width/2, -fr.height); g.restore();
   if (fall) g.restore();
   if (bubbleT > 0 && scene === 'play') bubble('SÓ ' + NOME[miss()], COR[miss()], p.x - camX, p.y - 175);
 
-  if (extra()) extra().frente(g, camX, t);
+  if (extra()) extra().frente(g, camX, t, delivered);
   for (const q of wp) { g.globalAlpha = Math.max(0, q.life / q.max); g.fillStyle = q.col; g.beginPath(); g.arc(q.x - camX, q.y, q.r, 0, 7); g.fill(); } g.globalAlpha = 1;
   if (bus.on) { const bh = img.bus.height * BUS_S, bw = img.bus.width * BUS_S; shadow(bus.x + bw/2, bw, .3); g.drawImage(img.bus, bus.x, GROUND + 34 - bh, bw, bh); }
   if (N) {                                           // escuridão com lanterna, chuva, relâmpagos e raios
