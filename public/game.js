@@ -194,11 +194,15 @@ function update(dt) {
   const pular = hit.jump, barco = !!LEVELS[lvl].boat;   // na fase do barco, o movimento fica em barco.js
   hit.jump = hit.left = hit.right = false;
   if (!barco) {
-  if (pular && p.ground) { p.vy = p.frevo > 0 ? -1020 : -820; p.ground = false; }
+  if (pular && p.ground && !p.prep) p.prep = barco || mv ? .001 : .09;          // um instante agachando antes de sair do chão
+  if (p.prep > 0 && (p.prep -= dt) <= 0) { p.prep = 0; if (p.ground) { p.vy = p.frevo > 0 ? -1020 : -820; p.ground = false; } }
   const wet = p.ground && puddles.some(q => Math.abs(p.x - q.x) < q.w/2);
   if (wet && mv && (splashT -= dt) <= 0) { splashT = .07; burst(p.x, GROUND - 2, '#bfe0ff', 4); }
-  p.x = Math.max(60, Math.min(WORLD, p.x + mv * SPEED * (wet ? .5 : 1) * dt));
-  p.vy += 2200 * dt; p.y += p.vy * dt;
+  if (p.ground && p.noAr) p.trava = mv ? 0 : .22;                      // caiu do pulo: firma os pés antes de andar
+  p.noAr = !p.ground; if (p.trava > 0) p.trava -= dt;
+  const vel = !p.ground ? 215 : p.trava > 0 ? 0 : 210;           // anda na moral; no ar vai um pouco mais longe
+  p.x = Math.max(60, Math.min(WORLD, p.x + mv * vel * (wet ? .5 : 1) * dt));
+  p.vy += 2200 * (Math.abs(p.vy) < 180 ? .65 : 1) * dt; p.y += p.vy * dt;
   if (p.y >= GROUND) { p.y = GROUND; p.vy = 0; p.ground = true; }
   }
   camX = Math.max(0, Math.min(WORLD - W + 200, p.x - 320));
@@ -381,14 +385,10 @@ function draw() {
   }
   rats.forEach(drawRat); starsL.forEach(drawStar);
 
-  let fr;
-  if (!p.ground) fr = img['j' + (1 + Math.max(0, Math.min(9, Math.floor((p.vy + 820) / 1640 * 10))))];
-  else if (p.walk && scene === 'play') fr = img['w' + (1 + Math.floor(t * 12) % 9)];
-  else fr = img.idle;
   const fall = p.fall > 0 ? 1 - p.fall / .5 : 0, air = Math.max(0, GROUND - p.y);
   if (!fall && !LEVELS[lvl].boat) shadow(p.x - camX, 78 * (1 - Math.min(.5, air / 330)), .36 * (1 - Math.min(.6, air / 300)));
   if (fall) { g.save(); g.beginPath(); g.rect(0, 0, W, GROUND + 6); g.clip(); }
-  g.save(); g.translate(p.x - camX, p.y + 4 + fall * 150); g.scale(p.face, p.crouch && LEVELS[lvl].boat ? .55 : 1); g.drawImage(fr, -fr.width/2, -fr.height); g.restore();
+  g.save(); g.translate(p.x - camX, p.y + 4 + fall * 150); g.scale(p.face, 1); PEDRINHO(g, t, { walk: p.walk && scene === 'play', ground: p.ground, vy: p.vy, prep: p.prep > 0, x: p.x, baixo: p.crouch }); g.restore();
   if (fall) g.restore();
   if (bubbleT > 0 && scene === 'play') bubble('SÓ ' + NOME[miss()], COR[miss()], p.x - camX, p.y - 175);
 

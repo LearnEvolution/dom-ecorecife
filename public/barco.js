@@ -31,7 +31,7 @@ function antes(A) {
     p.x = barco; p.y = CHAO; p.vy = 0; p.ground = true;
     if (A.pular && !sobre(p.x)) { p.vy = -820; p.ground = false; p.noBarco = false; p.doBarco = true; p.crouch = false; }
   } else if (p.deck) {
-    p.x += mv * ANDA * dt;
+    p.x += mv * 200 * dt;
     if (A.baixo) { p.ground = false; p.deck = null; p.doBarco = false; p.y += 2; }   // ▼ na plataforma: desce
     else if (A.pular) { p.vy = -820; p.ground = false; p.deck = null; p.doBarco = false; }
     else if (p.x < p.deck.a - 12 || p.x > p.deck.b + 12) { p.ground = false; p.deck = null; p.doBarco = false; }
