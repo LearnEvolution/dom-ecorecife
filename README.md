@@ -14,6 +14,8 @@
 
 </div>
 
+▶️ **Jogue agora:** https://pedrinho-recicla.onrender.com
+
 ## 🎮 Sobre o jogo
 
 💚 Uma homenagem ao meu filho **Pedrinho**.
