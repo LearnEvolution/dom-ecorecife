@@ -12,7 +12,7 @@ function antes(A) {
   }
   // lona: caiu em cima, quica mais alto
   const n = barraca(p.x);
-  if (n >= 0 && p.vy > 0 && antesY <= LONA && p.y >= LONA) { p.y = LONA; p.vy = -940; p.ground = false; amassa[n] = .25; A.play('LixoOK', .3); }
+  if (n >= 0 && p.vy > 0 && antesY <= LONA && p.y >= LONA) { p.y = LONA; p.vy = -940; p.ground = false; amassa[n] = .25; A.play('mola', .8); }
   antesY = p.y;
   for (const k in amassa) if ((amassa[k] -= dt) <= 0) delete amassa[k];
   // lixo jogado das barracas: dá para pegar no ar ou no chão

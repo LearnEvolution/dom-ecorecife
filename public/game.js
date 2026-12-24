@@ -3,20 +3,20 @@
 const W = 960, H = 540, GROUND = 488, SPEED = 270, PX_M = 40; let WORLD = 10000;
 const TIPOS = ['papel','vidro','metal','plastico'];
 const LEVELS = [
-  { missions:['papel','vidro','metal','plastico'], world:10000, bus:[1500,3500,5500,7300,9000], hazards:false, theme:'day', music:'music' },
-  { missions:['plastico','metal','papel','vidro'], world:11000, bus:[1800,4200,6400,8600,10200], hazards:true, theme:'dusk', music:'music2',
+  { missions:['papel','vidro','metal','plastico'], world:10000, bus:[1500,3500,5500,7300,9000], hazards:false, theme:'day', music:'t1' },
+  { missions:['plastico','metal','papel','vidro'], world:11000, bus:[1800,4200,6400,8600,10200], hazards:true, theme:'dusk', music:'t2',
     intro:{ sub:'ENTARDECER NO RECIFE', steps:['Pule os <b class="text-amber-300">bueiros</b>','Pule os <b class="text-amber-300">ratos</b>','Cair ou ser pego = perde ♥'] } },
-  { missions:['vidro','papel','plastico','metal'], world:12000, bus:[2000,4400,6800,9000,11000], hazards:true, storm:true, stars:true, rain:true, theme:'night', music:'music3',
+  { missions:['vidro','papel','plastico','metal'], world:12000, bus:[2000,4400,6800,9000,11000], hazards:true, storm:true, stars:true, rain:true, theme:'night', music:'t3',
     intro:{ sub:'NOITE DE CHUVA NO RECIFE', steps:['Lanterna: <b class="text-amber-300">você enxerga pouco</b>','Saia do <b class="text-red-400">círculo vermelho</b>: vem raio!','Poças deixam lento · <b class="text-yellow-300">★</b> no alto valem pontos'] } },
-  { missions:['plastico','vidro','papel','metal'], world:9000, bus:[], hazards:false, beach:true, theme:'day', music:'music',
+  { missions:['plastico','vidro','papel','metal'], world:9000, bus:[], hazards:false, beach:true, theme:'day', music:'t4',
     intro:{ sub:'VERÃO EM BOA VIAGEM', steps:['Recolha <b class="text-amber-300">4 lixos</b> antes que a onda leve','Maré subindo: <b class="text-sky-300">pule no deck</b>','Pule os <b class="text-red-400">caranguejos</b>'] } },
-  { missions:['metal','papel','plastico','vidro'], world:9500, bus:[], hazards:false, wind:true, theme:'day', music:'music2',
+  { missions:['metal','papel','plastico','vidro'], world:9500, bus:[], hazards:false, wind:true, theme:'day', music:'t5',
     intro:{ sub:'VENTANIA NO MANGUE DO RECIFE', steps:['Apanhe <b class="text-amber-300">5 lixos</b> no ar: ande e pule','Aviso de <b class="text-sky-300">rajada</b>: a queda muda de lado','Fuja dos <b class="text-red-400">galhos</b> e pule a <b class="text-amber-300">capivara</b>'] } },
-  { missions:['plastico','metal','vidro','papel'], world:11000, bus:[], hazards:false, carnival:true, theme:'day', music:'music',
+  { missions:['plastico','metal','vidro','papel'], world:11000, bus:[], hazards:false, carnival:true, theme:'day', music:'t6',
     intro:{ sub:'CARNAVAL NO RECIFE ANTIGO', steps:['Recolha o <b class="text-amber-300">lixo da folia</b>','Viu o farol e a buzina? Pule as <b class="text-red-400">motos no grau</b>','Pegue a <b class="text-sky-300">sombrinha de frevo</b> e pule mais alto'] } },
-  { missions:['vidro','plastico','papel','metal'], world:11000, bus:[], hazards:false, boat:true, theme:'day', music:'music2',
+  { missions:['vidro','plastico','papel','metal'], world:11000, bus:[], hazards:false, boat:true, theme:'day', music:'t7',
     intro:{ sub:'DE BARCO NO CAPIBARIBE', steps:['Pesque o <b class="text-amber-300">lixo do rio</b> de barco','A <b class="text-amber-300">lixeira</b> fica em cima da plataforma','Cuidado com <b class="text-red-400">tocos</b> e <b class="text-sky-300">urubus</b>'] } },
-  { missions:['papel','metal','plastico','vidro'], world:11000, bus:[], hazards:false, feira:true, theme:'day', music:'music3',
+  { missions:['papel','metal','plastico','vidro'], world:11000, bus:[], hazards:false, feira:true, theme:'day', music:'t8',
     intro:{ sub:'FEIRA DE SÃO JOSÉ', steps:['Pule na <b class="text-amber-300">lona</b> e quique alto','Pegue o lixo que <b class="text-sky-300">cai das barracas</b>','Pule os <b class="text-red-400">carrinhos</b>'] } },
   { missions:['papel','plastico','vidro','metal'], world:960, bus:[], hazards:false, boss:true, theme:'day', music:'music2',
     intro:{ sub:'O MONSTRO DO LIXO', steps:['Junte <b class="text-amber-300">3 lixos</b> da missão','Leve até a lixeira e <b class="text-sky-300">arranque um pedaço</b>','Pule o <b class="text-red-400">entulho</b> e fuja dos sacos'] } }
@@ -61,6 +61,7 @@ async function boot() {
   const tint = (im, col) => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return c; };
   img.skyD = tint(img.sky, 'rgba(45,20,85,.75)'); img.streetD = tint(img.street, 'rgba(70,35,110,.40)'); img.c1D = tint(img.c1, 'rgba(255,110,120,.45)'); img.c2D = tint(img.c2, 'rgba(255,110,120,.45)');
   img.skyN = tint(img.sky, 'rgba(5,10,40,.86)'); img.streetN = tint(img.street, 'rgba(8,16,60,.55)'); img.c1N = tint(img.c1, 'rgba(10,15,45,.72)'); img.c2N = tint(img.c2, 'rgba(10,15,45,.72)');
+  TRILHA(ac, bufs);
   await Promise.all(['LixoOK','LixoErrado','DamagePlayer','explosion_Lixo','music','music2','music3','thunder','zap','rain','squeak','fase','win','lose','fireworks'].map(async n => {
     try { const ab = await (await fetch(`assets/snd/${n}.${EXT}`)).arrayBuffer(); bufs[n] = await new Promise((ok, no) => ac.decodeAudioData(ab, ok, no)); }
     catch (e) { console.warn('áudio falhou:', n, e); } }));
@@ -75,7 +76,7 @@ let rainSrc = null;
 function stopMusic() { try { musicSrc && musicSrc.stop(); } catch (e) {} musicSrc = null; try { rainSrc && rainSrc.stop(); } catch (e) {} rainSrc = null; }
 function startRain(vol = .22) { if (!bufs.rain || ac.state !== 'running') return; rainSrc = ac.createBufferSource(); const gn = ac.createGain(); rainSrc.buffer = bufs.rain; rainSrc.loop = true; gn.gain.value = vol; rainSrc.connect(gn).connect(ac.destination); rainSrc.start(); }
 function startMusic(vol, nome = 'music') { stopMusic(); if (!bufs[nome] || ac.state !== 'running') return; musicSrc = ac.createBufferSource(); musicGain = ac.createGain(); musicSrc.buffer = bufs[nome]; musicSrc.loop = true; musicGain.gain.value = vol; musicSrc.connect(musicGain).connect(ac.destination); musicSrc.start(); }
-function titleMusic() { if (scene === 'title' && !musicSrc) startMusic(.2); }
+function titleMusic() { if (scene === 'title' && !musicSrc) startMusic(.22, 't1'); }
 function unlock() { if (ac.state !== 'running') ac.resume().then(() => { if (ready) titleMusic(); }).catch(() => {}); }
 ['pointerdown','keydown','touchstart'].forEach(ev => addEventListener(ev, unlock, { passive:true }));
 
