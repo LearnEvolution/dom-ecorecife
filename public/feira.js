@@ -1,4 +1,4 @@
-/* Fase 8: Feira de São José. Lonas que fazem o Dom quicar, carrinhos e lixo caindo das barracas. */
+/* Fase 8: Feira de São José. Lonas que fazem o Pedrinho quicar, carrinhos e lixo caindo das barracas. */
 window.FEIRA = (() => {
 const W = 960, CHAO = 488, LONA = CHAO - 130, PASSO = 620, LARG = 190;
 let dono, stage, lives, carros = [], quedas = [], carroT, quedaT, antesY = CHAO, amassa = {};

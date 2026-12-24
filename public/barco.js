@@ -1,4 +1,4 @@
-/* Fase 7: Barco no Capibaribe. O barco anda sozinho; Dom pula dele para as plataformas e volta. */
+/* Fase 7: Barco no Capibaribe. O barco anda sozinho; Pedrinho pula dele para as plataformas e volta. */
 window.BARCO = (() => {
 const W = 960, CHAO = 488, TOPO = CHAO - 132, CORRENTE = 70, REMO = 170, ANDA = 270;
 let dono, lives, barco = 0, plat = [], troncos = [], urubus = [], troncoT, boiaT, urubuT, quem = null, avisou, recado = 0;
@@ -19,7 +19,7 @@ function antes(A) {
   recado -= dt;
   for (let i = A.trash.length - 1; i >= 0; i--) if (sobre(A.trash[i].x)) A.trash.splice(i, 1);
   const mv = A.mv;
-  // o barco: obedece só quando o Dom está nele; sozinho, segue a correnteza
+  // o barco: obedece só quando o Pedrinho está nele; sozinho, segue a correnteza
   barco += (CORRENTE + (p.noBarco ? mv * REMO : 0)) * dt;
   barco = Math.max(A.inicio + 80, Math.min(A.bin + 30, barco));   // espera embaixo da lixeira até a entrega
   if (p.daLixeira) barco = p.x;                     // vale já neste quadro, antes de testar a queda
@@ -39,7 +39,7 @@ function antes(A) {
     p.x += (p.doBarco ? (mv < 0 ? 60 : ANDA) : mv * ANDA) * dt;
     if (p.doBarco) barco = Math.max(barco, Math.min(A.bin + 30, p.x));
     const antesY = p.y; p.vy += 2200 * dt; p.y += p.vy * dt;
-    const q = sobre(p.x) || (p.doBarco && plat.find(k => p.x < k.a && p.x > k.a - 75));   // pulo quase na beirada: Dom se agarra
+    const q = sobre(p.x) || (p.doBarco && plat.find(k => p.x < k.a && p.x > k.a - 75));   // pulo quase na beirada: Pedrinho se agarra
     if (p.vy > 0 && q && antesY <= TOPO && p.y >= TOPO) { p.x = Math.max(p.x, q.a); p.y = TOPO; p.vy = 0; p.ground = true; p.deck = q; urubuT = 1.3; }
     else if (p.vy > 0 && p.y >= CHAO) {
       if (Math.abs(p.x - barco) < 80) { p.y = CHAO; p.vy = 0; p.ground = true; p.noBarco = true; p.x = barco; if (sobre(barco)) { p.protegido = true; p.crouch = true; } }
@@ -47,7 +47,7 @@ function antes(A) {
     }
   }
   p.x = Math.max(60, p.x);
-  // qualquer plataforma de lixeira é segura, mesmo depois da entrega; o barco fica sempre embaixo do Dom
+  // qualquer plataforma de lixeira é segura, mesmo depois da entrega; o barco fica sempre embaixo do Pedrinho
   if (p.noBarco || (p.deck && !p.deck.bin)) p.daLixeira = false;
   if (p.deck && p.deck.bin) p.daLixeira = true;
   const seguro = !!(p.deck && p.deck.bin);

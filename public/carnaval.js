@@ -20,7 +20,7 @@ function antes(A) {
   }
   if (moto) {
     moto.x -= moto.lado * (moto.lado > 0 ? 430 : 520) * dt;
-    // passou pelo Dom: o motoqueiro joga um lixo, que cai adiante e vem rolando
+    // passou pelo Pedrinho: o motoqueiro joga um lixo, que cai adiante e vem rolando
     if (!moto.jogou && (p.x - moto.x) * moto.lado > 90) {
       moto.jogou = true;
       const tp = Math.random() < .5 ? A.missao : A.tipos[Math.random() * A.tipos.length | 0];

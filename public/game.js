@@ -1,4 +1,4 @@
-// Dom - EcoRecife (versão web). Missões de reciclagem em sequência.
+// Pedrinho (versão web). Missões de reciclagem em sequência.
 (() => {
 const W = 960, H = 540, GROUND = 488, SPEED = 270, PX_M = 40; let WORLD = 10000;
 const TIPOS = ['papel','vidro','metal','plastico'];
@@ -49,13 +49,10 @@ const tsize = im => { const px = Math.max(30, 80 * Math.sqrt((im.cm || 40) / 90)
 const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(i); i.src = src; });
 async function boot() {
   manifest = await (await fetch('assets/lixo/manifest.json')).json();
-  const list = { street:'street.png', sky:'skyline.png', c1:'cloud1.png', c2:'cloud2.png', plane:'plane.png', idle:'idle.png', bus:'bus.png', fw1:'fw1.png', fw4:'fw4.png' };
-  for (let i=1;i<=9;i++) list['w'+i]=`walk/${i}.png`;
-  for (let i=1;i<=10;i++) list['j'+i]=`jump/${i}.png`;
+  const list = { street:'street.png', sky:'skyline.png', c1:'cloud1.png', c2:'cloud2.png', plane:'plane.png', bus:'bus.png', fw1:'fw1.png', fw4:'fw4.png' };
   for (const t of TIPOS) list['bin_'+t]=`bins/${t}.png`;
   for (const t in manifest) manifest[t].forEach((it,k)=>list[`l_${t}${k}`]=`lixo/${it.f}`);
   await Promise.all(Object.entries(list).map(async ([k,v]) => img[k] = await load('assets/'+v)));
-  for (const k of ['idle', ...Array.from({length:9},(_, i)=>'w'+(i+1)), ...Array.from({length:10},(_, i)=>'j'+(i+1))]) img[k] = shade(img[k], 0);
   for (const t of TIPOS) { img['bin_'+t] = shade(img['bin_'+t], .1); img['bin_dim_'+t] = dimmed(img['bin_'+t]); }
   for (const t in manifest) manifest[t].forEach((it,k) => img[`l_${t}${k}`] = shade(img[`l_${t}${k}`], .12, it.cm));
   const tint = (im, col) => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return c; };
@@ -414,7 +411,7 @@ function loop(ts) {
   requestAnimationFrame(loop);
 }
 boot().then(() => { reset(); titleMusic(); });
-window.DOM = { end, levelDone, nextLevel, play, startMusic, stopMusic,
+window.JOGO = { end, levelDone, nextLevel, play, startMusic, stopMusic,
   entrarFase4: () => { scene = 'fase4'; stopMusic(); },
   vencerFase4: (ganho, vidas) => { total += ganho; lives = vidas; end('win'); }, audio: () => ({ estado: ac.state, formato: EXT, sons: Object.keys(bufs) }),
   teste2: () => { fxStop(); reset(1, true); go(1); p.x = holes[0].x - 330; camX = Math.max(0, p.x - 320); rats.push({ x:p.x + 520, v:0 }); },

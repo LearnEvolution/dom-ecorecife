@@ -1,6 +1,6 @@
 <div align="center">
 
-# ♻️ DOM · EcoRecife 🌴
+# ♻️ PEDRINHO 🌴
 
 ### Recicle e salve a cidade!
 
@@ -8,7 +8,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-puro-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Tailwind](https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![Node](https://img.shields.io/badge/Node.js-servidor-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Fases](https://img.shields.io/badge/fases-5-ff6b6b?style=for-the-badge)
+![Fases](https://img.shields.io/badge/fases-9-ff6b6b?style=for-the-badge)
 
 <img src="docs/titulo.jpg" alt="Tela inicial" width="800">
 
@@ -16,12 +16,14 @@
 
 ## 🎮 Sobre o jogo
 
-Ajude o **Dom** a limpar o Recife: veja a missão, recolha só o lixo pedido e entregue na lixeira certa.
+💚 Uma homenagem ao meu filho **Pedrinho**.
+
+Ajude o **Pedrinho** a limpar o Recife: veja a missão, recolha só o lixo pedido e entregue na lixeira certa.
 É a versão web de um jogo feito em Unity em 2015, para jogar no **computador** e no **celular**.
 
 🔵 Papel · 🟢 Vidro · 🟡 Metal · 🔴 Plástico
 
-## 🗺️ As 5 fases
+## 🗺️ As 9 fases
 
 | Fase | Cenário | Desafio |
 |:---:|:---|:---|
@@ -29,12 +31,22 @@ Ajude o **Dom** a limpar o Recife: veja a missão, recolha só o lixo pedido e e
 | 2️⃣ | 🌇 Entardecer | Pule bueiros e ratos |
 | 3️⃣ | 🌧️ Noite de chuva | Lanterna, raios, poças e estrelas |
 | 4️⃣ | 🏖️ Maré em Boa Viagem | Fuja da onda e dos caranguejos |
-| 5️⃣ | 🌿 Ventania no mangue | Apanhe o lixo no ar, fuja dos galhos e pule a capivara |
+| 5️⃣ | 🌿 Ventania no mangue | Apanhe o lixo no ar e pule a capivara |
+| 6️⃣ | 🎭 Carnaval no Recife Antigo | Pule as motos no grau e cuidado com o lixo que elas jogam |
+| 7️⃣ | 🛶 Barco no Capibaribe | Lixo boiando, troncos, urubus e plataformas |
+| 8️⃣ | 🧺 Feira de São José | Quique nas lonas e fuja dos carrinhos |
+| 9️⃣ | 👹 Monstro do Lixo | Chefão final: desmonte o monstro |
 
 <div align="center">
-<img src="docs/fase1.jpg" width="49%" alt="Fase 1"> <img src="docs/fase2.jpg" width="49%" alt="Fase 2">
-<img src="docs/fase3.jpg" width="49%" alt="Fase 3"> <img src="docs/fase4.jpg" width="49%" alt="Fase 4">
+<img src="docs/fase1.jpg" width="49%" alt="Fase 1">
+<img src="docs/fase2.jpg" width="49%" alt="Fase 2">
+<img src="docs/fase3.jpg" width="49%" alt="Fase 3">
+<img src="docs/fase4.jpg" width="49%" alt="Fase 4">
 <img src="docs/fase5.jpg" width="49%" alt="Fase 5">
+<img src="docs/fase6.jpg" width="49%" alt="Fase 6">
+<img src="docs/fase7.jpg" width="49%" alt="Fase 7">
+<img src="docs/fase8.jpg" width="49%" alt="Fase 8">
+<img src="docs/fase9.jpg" width="49%" alt="Fase 9">
 </div>
 
 ## 🕹️ Controles
@@ -48,8 +60,8 @@ Ajude o **Dom** a limpar o Recife: veja a missão, recolha só o lixo pedido e e
 ## 🚀 Como rodar
 
 ```bash
-git clone https://github.com/LearnEvolution/dom-ecorecife.git
-cd dom-ecorecife
+git clone https://github.com/LearnEvolution/pedrinho-recicla.git
+cd pedrinho-recicla
 node server.js
 ```
 
@@ -70,13 +82,13 @@ public/
  ├── game.js      # motor e fases 1 a 3
  ├── praia.js     # fase 4
  ├── vento.js     # fase 5
+ ├── carnaval.js  # fase 6
+ ├── barco.js     # fase 7
+ ├── feira.js     # fase 8
+ ├── monstro.js   # fase 9
  └── assets/      # imagens e sons
 server.js         # servidor local
 ```
-
-## 🛣️ Próximos passos
-
-- [ ] Fase 6: Mutirão de coleta 🌆
 
 <div align="center">
 

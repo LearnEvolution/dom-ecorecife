@@ -14,6 +14,6 @@ http.createServer((req, res) => {
     res.end(d);
   });
 }).listen(PORT, '0.0.0.0', () => {
-  console.log('DOM rodando! Abra: http://localhost:' + PORT);
+  console.log('PEDRINHO rodando! Abra: http://localhost:' + PORT);
   for (const l of Object.values(os.networkInterfaces()).flat()) if (l.family === 'IPv4' && !l.internal) console.log('Na rede (outro celular/PC): http://' + l.address + ':' + PORT);
 });
