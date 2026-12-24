@@ -1,7 +1,7 @@
 /* Fase 7: Barco no Capibaribe. O barco anda sozinho; Dom pula dele para as plataformas e volta. */
 window.BARCO = (() => {
 const W = 960, CHAO = 488, TOPO = CHAO - 132, CORRENTE = 70, REMO = 170, ANDA = 270;
-let dono, lives, barco = 0, plat = [], troncos = [], urubus = [], troncoT, urubuT, quem = null, avisou, recado = 0;
+let dono, lives, barco = 0, plat = [], troncos = [], urubus = [], troncoT, boiaT, urubuT, quem = null, avisou, recado = 0;
 const rnd = (a, b) => a + Math.random() * (b - a);
 const sobre = x => plat.find(q => x > q.a - 12 && x < q.b + 12);
 function antes(A) {
@@ -14,13 +14,15 @@ function antes(A) {
   }
   if (lives !== A.lives) {                            // começo ou perdeu vida: volta para o barco
     lives = A.lives; barco = p.x = A.inicio + 180; p.y = CHAO; p.vy = 0; p.ground = true; p.noBarco = true; p.deck = null; p.crouch = false;
-    troncos = []; urubus = []; troncoT = 3; urubuT = 1.5; avisou = null;
+    troncos = []; urubus = []; troncoT = 3; boiaT = 2; urubuT = 1.5; avisou = null;
   }
   recado -= dt;
+  for (let i = A.trash.length - 1; i >= 0; i--) if (sobre(A.trash[i].x)) A.trash.splice(i, 1);
   const mv = A.mv;
   // o barco: obedece só quando o Dom está nele; sozinho, segue a correnteza
   barco += (CORRENTE + (p.noBarco ? mv * REMO : 0)) * dt;
   barco = Math.max(A.inicio + 80, Math.min(A.bin + 30, barco));   // espera embaixo da lixeira até a entrega
+  if (p.daLixeira) barco = p.x;                     // vale já neste quadro, antes de testar a queda
   if (mv) p.face = mv;
   p.protegido = p.protegido && p.noBarco && !!sobre(barco);
   p.crouch = (A.baixo || p.protegido) && p.ground;
@@ -34,7 +36,8 @@ function antes(A) {
     else if (A.pular) { p.vy = -820; p.ground = false; p.deck = null; p.doBarco = false; }
     else if (p.x < p.deck.a - 12 || p.x > p.deck.b + 12) { p.ground = false; p.deck = null; p.doBarco = false; }
   } else {                                            // no ar
-    p.x += (p.doBarco ? CORRENTE + mv * 90 : mv * ANDA) * dt;
+    p.x += (p.doBarco ? (mv < 0 ? 60 : ANDA) : mv * ANDA) * dt;
+    if (p.doBarco) barco = Math.max(barco, Math.min(A.bin + 30, p.x));
     const antesY = p.y; p.vy += 2200 * dt; p.y += p.vy * dt;
     const q = sobre(p.x) || (p.doBarco && plat.find(k => p.x < k.a && p.x > k.a - 75));   // pulo quase na beirada: Dom se agarra
     if (p.vy > 0 && q && antesY <= TOPO && p.y >= TOPO) { p.x = Math.max(p.x, q.a); p.y = TOPO; p.vy = 0; p.ground = true; p.deck = q; urubuT = 1.3; }
@@ -44,6 +47,12 @@ function antes(A) {
     }
   }
   p.x = Math.max(60, p.x);
+  // qualquer plataforma de lixeira é segura, mesmo depois da entrega; o barco fica sempre embaixo do Dom
+  if (p.noBarco || (p.deck && !p.deck.bin)) p.daLixeira = false;
+  if (p.deck && p.deck.bin) p.daLixeira = true;
+  const seguro = !!(p.deck && p.deck.bin);
+  if (seguro) urubus = [];
+  if (p.daLixeira) barco = p.x;
   p.walk = !!p.deck && mv !== 0;
   p.naLixeira = !!(p.deck && p.deck.bin === A.bin);
 
@@ -55,6 +64,15 @@ function antes(A) {
   if (p.deck && barco > p.deck.b + 180) { A.penalty('O barco foi embora!'); return true; }
   if (p.deck && barco > p.deck.b + 20 && recado <= 0) { recado = 2.5; A.toast('O barco está passando! Pule nele'); }
 
+  // lixo boiando: desce devagar o rio, no mesmo sentido do toco (os fixos continuam)
+  for (const l of A.trash) if (l.boia) l.x -= 55 * dt;
+  if ((boiaT -= dt) <= 0) {
+    boiaT = rnd(2, 3.5); const x = A.camX + W + 40;
+    if (!sobre(x) && x < A.bin && !A.trash.some(l => Math.abs(l.x - x) < 220)) {
+      const tp = Math.random() < .55 ? A.missao : A.tipos[Math.random() * A.tipos.length | 0];
+      A.trash.push({ type: tp, im: A.lixo(tp), x, boia: true });
+    }
+  }
   // toco: atravessa o rio inteiro; só tira vida de quem está no barco
   troncoT -= dt;
   if (troncoT <= 0) { troncos.push(A.camX + W + 60); troncoT = rnd(3, 4.8); }
@@ -62,7 +80,7 @@ function antes(A) {
   // debaixo da plataforma não dá para pular, então ali o toco não machuca
   if (p.noBarco && !sobre(barco) && troncos.some(x => Math.abs(x - barco) < 40)) { A.penalty('Bateu no toco! Volta pro começo do trecho'); return true; }
   // urubu: aparece para quem está na plataforma, na altura da cintura
-  if (p.deck && (urubuT -= dt) <= 0) { urubuT = rnd(2.6, 3.8); urubus.push({ x: A.camX + W + 40, y: TOPO - 55 }); }
+  if (p.deck && !seguro && (urubuT -= dt) <= 0) { urubuT = rnd(2.6, 3.8); urubus.push({ x: A.camX + W + 40, y: TOPO - 55 }); }
   for (const u of urubus) u.x -= 230 * dt;
   urubus = urubus.filter(u => u.x > A.camX - 80);
   if (urubus.some(u => Math.abs(u.x - p.x) < 40 && u.y + 14 > p.y - 130 && u.y - 14 < p.y)) { A.penalty('O urubu te acertou!'); return true; }

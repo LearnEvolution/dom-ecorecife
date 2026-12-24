@@ -13,7 +13,7 @@ const LEVELS = [
   { missions:['metal','papel','plastico','vidro'], world:9500, bus:[], hazards:false, wind:true, theme:'day', music:'music2',
     intro:{ sub:'VENTANIA NO MANGUE DO RECIFE', steps:['Apanhe <b class="text-amber-300">5 lixos</b> no ar: ande e pule','Aviso de <b class="text-sky-300">rajada</b>: a queda muda de lado','Fuja dos <b class="text-red-400">galhos</b> e pule a <b class="text-amber-300">capivara</b>'] } },
   { missions:['plastico','metal','vidro','papel'], world:11000, bus:[], hazards:false, carnival:true, theme:'day', music:'music',
-    intro:{ sub:'CARNAVAL NO RECIFE ANTIGO', steps:['Recolha o <b class="text-amber-300">lixo da folia</b>','Pule a saia dos <b class="text-red-400">bonecos gigantes</b>','Pegue a <b class="text-sky-300">sombrinha de frevo</b> e pule mais alto'] } },
+    intro:{ sub:'CARNAVAL NO RECIFE ANTIGO', steps:['Recolha o <b class="text-amber-300">lixo da folia</b>','Viu o farol e a buzina? Pule as <b class="text-red-400">motos no grau</b>','Pegue a <b class="text-sky-300">sombrinha de frevo</b> e pule mais alto'] } },
   { missions:['vidro','plastico','papel','metal'], world:11000, bus:[], hazards:false, boat:true, theme:'day', music:'music2',
     intro:{ sub:'DE BARCO NO CAPIBARIBE', steps:['Pesque o <b class="text-amber-300">lixo do rio</b> de barco','A <b class="text-amber-300">lixeira</b> fica em cima da plataforma','Cuidado com <b class="text-red-400">tocos</b> e <b class="text-sky-300">urubus</b>'] } },
   { missions:['papel','metal','plastico','vidro'], world:11000, bus:[], hazards:false, feira:true, theme:'day', music:'music3',
@@ -225,7 +225,7 @@ function update(dt) {
   }
   trash = trash.filter(x => !x.hit && x.x > camX - 300);
 
-  if ((p.x >= binX[stage] - 10 || LEVELS[lvl].boss) && (!barco && !LEVELS[lvl].boss || p.naLixeira)) {
+  if ((p.x >= binX[stage] - (barco ? 90 : 10) || LEVELS[lvl].boss) && (!barco && !LEVELS[lvl].boss || p.naLixeira)) {
     if (pts <= 0) { if (penalty('Pontos negativos! Volta pro começo do trecho')) return;
     } else {
       delivered[stage] = true; popT[stage] = .5; total += pts; pts = 0; stageStart = binX[stage]; play('explosion_Lixo');
