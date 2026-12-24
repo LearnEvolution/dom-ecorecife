@@ -115,5 +115,15 @@
 <script src="trilha.js?v=31"></script>
 <script src="comemoracao.js"></script>
 <script src="game.js?v=31"></script>
+<script data-goatcounter="https://pedrinhorecicla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+for (const [id, classe, nome] of [['hud', 'invisible', 'jogou'], ['winUI', 'hidden', 'venceu']]) {
+  const el = document.getElementById(id);
+  const o = new MutationObserver(() => {
+    if (!el.classList.contains(classe) && window.goatcounter?.count) { goatcounter.count({ path: nome, event: true }); o.disconnect(); }
+  });
+  o.observe(el, { attributes: true });
+}
+</script>
 </body>
 </html>
