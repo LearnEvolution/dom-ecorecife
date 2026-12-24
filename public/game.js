@@ -410,7 +410,7 @@ function loop(ts) {
   if (ready) { if (scene === 'play') update(dt); if (p) { ambient(dt); draw(); } fxStep(dt); }
   requestAnimationFrame(loop);
 }
-boot().then(() => { reset(); titleMusic(); });
+boot().then(() => { reset(); titleMusic(); if (new URLSearchParams(location.search).has('festa')) { $('title').classList.add('hidden'); $('intro')?.remove(); end('win'); } });
 window.JOGO = { end, levelDone, nextLevel, play, startMusic, stopMusic,
   entrarFase4: () => { scene = 'fase4'; stopMusic(); },
   vencerFase4: (ganho, vidas) => { total += ganho; lives = vidas; end('win'); }, audio: () => ({ estado: ac.state, formato: EXT, sons: Object.keys(bufs) }),
